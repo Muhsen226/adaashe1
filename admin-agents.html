@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents - ADAASHE Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block admin-sidebar sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h4 class="text-white">ADAASHE ADMIN</h4>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin.html">
+                                <i class="fas fa-home"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-users.html">
+                                <i class="fas fa-users"></i>
+                                Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                <i class="fas fa-user-tie"></i>
+                                Agents
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-groups.html">
+                                <i class="fas fa-users"></i>
+                                Groups
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-transactions.html">
+                                <i class="fas fa-exchange-alt"></i>
+                                Transactions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-reports.html">
+                                <i class="fas fa-chart-bar"></i>
+                                Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-settings.html">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Top Bar -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <div>
+                        <button class="btn btn-outline-secondary d-md-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileAdminMenu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h1 class="h2 d-inline">Agents Management</h1>
+                    </div>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary position-relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="alert-badge">3</span>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="adminMenu" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> Admin User
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agents Content -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card dashboard-card mb-4">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">All Agents</h5>
+                                <div>
+                                    <button class="btn btn-sm me-2" style="background-color: var(--primary-pink); color: white;">
+                                        <i class="fas fa-filter me-1"></i> Filter
+                                    </button>
+                                    <button class="btn btn-sm" style="background-color: var(--secondary-purple); color: white;">
+                                        <i class="fas fa-plus me-1"></i> Add Agent
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Agent ID</th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Location</th>
+                                                <th>Status</th>
+                                                <th>Assigned Users</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>#AGT001</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 30px; height: 30px;">
+                                                            <i class="fas fa-user-tie text-white"></i>
+                                                        </div>
+                                                        <div>Michael Okonkwo</div>
+                                                    </div>
+                                                </td>
+                                                <td>michael.okonkwo@example.com</td>
+                                                <td>+234 701 234 5678</td>
+                                                <td>Lagos</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>42</td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-eye me-2"></i> View Details</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Agent</a></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-ban me-2"></i> Deactivate</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#AGT002</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 30px; height: 30px;">
+                                                            <i class="fas fa-user-tie text-white"></i>
+                                                        </div>
+                                                        <div>Fatima Abdullahi</div>
+                                                    </div>
+                                                </td>
+                                                <td>fatima.abdullahi@example.com</td>
+                                                <td>+234 702 345 6789</td>
+                                                <td>Abuja</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>38</td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-eye me-2"></i> View Details</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Agent</a></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-ban me-2"></i> Deactivate</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#AGT003</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 30px; height: 30px;">
+                                                            <i class="fas fa-user-tie text-white"></i>
+                                                        </div>
+                                                        <div>Emeka Nwosu</div>
+                                                    </div>
+                                                </td>
+                                                <td>emeka.nwosu@example.com</td>
+                                                <td>+234 703 456 7890</td>
+                                                <td>Port Harcourt</td>
+                                                <td><span class="badge bg-warning">Pending</span></td>
+                                                <td>0</td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-eye me-2"></i> View Details</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Agent</a></li>
+                                                            <li><a class="dropdown-item text-success" href="#"><i class="fas fa-check-circle me-2"></i> Approve</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#AGT004</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 30px; height: 30px;">
+                                                            <i class="fas fa-user-tie text-white"></i>
+                                                        </div>
+                                                        <div>Amina Yusuf</div>
+                                                    </div>
+                                                </td>
+                                                <td>amina.yusuf@example.com</td>
+                                                <td>+234 704 567 8901</td>
+                                                <td>Kano</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>56</td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-eye me-2"></i> View Details</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Agent</a></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-ban me-2"></i> Deactivate</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#AGT005</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-danger rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 30px; height: 30px;">
+                                                            <i class="fas fa-user-tie text-white"></i>
+                                                        </div>
+                                                        <div>Tunde Adewale</div>
+                                                    </div>
+                                                </td>
+                                                <td>tunde.adewale@example.com</td>
+                                                <td>+234 705 678 9012</td>
+                                                <td>Ibadan</td>
+                                                <td><span class="badge bg-danger">Suspended</span></td>
+                                                <td>12</td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-eye me-2"></i> View Details</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="fas fa-edit me-2"></i> Edit Agent</a></li>
+                                                            <li><a class="dropdown-item text-success" href="#"><i class="fas fa-check-circle me-2"></i> Reactivate</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Pagination -->
+                                <nav aria-label="Agents pagination">
+                                    <ul class="pagination justify-content-center">
+                                        <li class="page-item disabled">
+                                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                        </li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">Next</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileAdminMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">ADAASHE ADMIN</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="admin.html">
+                        <i class="fas fa-home"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-users.html">
+                        <i class="fas fa-users"></i>
+                        Users
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="fas fa-user-tie"></i>
+                        Agents
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-groups.html">
+                        <i class="fas fa-users"></i>
+                        Groups
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-transactions.html">
+                        <i class="fas fa-exchange-alt"></i>
+                        Transactions
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-reports.html">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin-settings.html">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
